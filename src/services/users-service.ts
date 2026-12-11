@@ -1,5 +1,6 @@
+import { eq } from "drizzle-orm";
 import { db } from "../db";
-import { users } from "../db/schema";
+import { userTokens, users } from "../db/schema";
 
 export type CreateUserResult =
   | { ok: true }
@@ -29,6 +30,31 @@ export async function createUser(input: {
     }
     throw err;
   }
+}
+
+export type LoginUserResult =
+  | { ok: true; token: string }
+  | { ok: false; error: "Email atau password salah" };
+
+export async function loginUser(input: {
+  email: string;
+  password: string;
+}): Promise<LoginUserResult> {
+  const [user] = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, input.email))
+    .limit(1);
+
+  if (!user || !(await Bun.password.verify(input.password, user.password))) {
+    return { ok: false, error: "Email atau password salah" };
+  }
+
+  // shortcut: token tidak punya masa berlaku/logout; upgrade saat butuh session management.
+  const token = crypto.randomUUID();
+  await db.insert(userTokens).values({ token, userId: user.id });
+
+  return { ok: true, token };
 }
 
 function isDuplicateEntry(err: unknown): boolean {
