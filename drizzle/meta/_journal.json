@@ -15,6 +15,13 @@
       "when": 1797012566788,
       "tag": "0001_milky_aaron_stack",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797014369252,
+      "tag": "0002_wise_wallow",
+      "breakpoints": true
     }
   ]
 }
