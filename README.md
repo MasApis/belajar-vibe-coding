@@ -4,6 +4,7 @@ Backend sederhana: **Bun + ElysiaJS + Drizzle ORM + MySQL**.
 
 - `GET /` → `{ "status": "ok" }`
 - `GET /todos` → daftar todo dari database (tabel `todos`)
+- `POST /api/users` → registrasi user baru (body: `name`, `email`, `password`)
 
 ## Setup
 
@@ -48,7 +49,11 @@ curl localhost:3000/todos
 
 ```
 src/
-  index.ts      entry point server Elysia
+  index.ts
+  routes/
+    users-route.ts
+  services/
+    users-service.ts
   db/
     index.ts    koneksi pool + instance Drizzle
     schema.ts   definisi tabel
