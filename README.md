@@ -5,6 +5,7 @@ Backend sederhana: **Bun + ElysiaJS + Drizzle ORM + MySQL**.
 - `GET /` → `{ "status": "ok" }`
 - `GET /todos` → daftar todo dari database (tabel `todos`)
 - `POST /api/users` → registrasi user baru (body: `name`, `email`, `password`)
+- `POST /api/users/login` → login user (body: `email`, `password`), response `{ "data": "<token>" }`
 
 ## Setup
 
