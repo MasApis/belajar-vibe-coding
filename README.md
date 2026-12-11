@@ -4,21 +4,21 @@ Backend sederhana: **Bun + ElysiaJS + Drizzle ORM + MySQL**.
 
 - `GET /` → `{ "status": "ok" }`
 - `GET /todos` → daftar todo dari database (tabel `todos`)
+- `POST /api/users` → registrasi user baru (body: `name`, `email`, `password`)
 
 ## Setup
 
-Syarat: [Bun](https://bun.sh) dan MySQL (lokal atau lewat Docker Compose).
+Syarat: [Bun](https://bun.sh) dan MySQL yang berjalan di host (`127.0.0.1:3306`).
 
 ```bash
 # 1. Install dependencies
 bun install
 
-# 2. Atur environment (sesuaikan DATABASE_URL dengan MySQL kamu)
+# 2. Atur environment — sesuaikan USER/PASSWORD DATABASE_URL dengan MySQL host kamu
 cp .env.example .env
 
-# 3. Jalankan MySQL — pilih salah satu:
-docker compose up -d        # MySQL di 127.0.0.1:3307, lihat docker-compose.yml
-# ...atau pakai MySQL lokal yang sudah jalan, sesuaikan DATABASE_URL di .env
+# 3. Pastikan MySQL host jalan dan database-nya sudah ada
+mysql -h 127.0.0.1 -u USER -p -e "CREATE DATABASE IF NOT EXISTS belajar_vibe_coding;"
 
 # 4. Buat tabel (migration)
 bun run db:migrate
@@ -48,7 +48,11 @@ curl localhost:3000/todos
 
 ```
 src/
-  index.ts      entry point server Elysia
+  index.ts
+  routes/
+    users-route.ts
+  services/
+    users-service.ts
   db/
     index.ts    koneksi pool + instance Drizzle
     schema.ts   definisi tabel
